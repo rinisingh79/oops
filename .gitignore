@@ -1,0 +1,15 @@
+# Compiled binaries
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Build folders
+build/
+bin/
+
+# IDE / OS files
+.vscode/
+.DS_Store
+Thumbs.db
