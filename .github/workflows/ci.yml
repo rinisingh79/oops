@@ -1,0 +1,23 @@
+name: C++ Build & Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run examples and tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra day1.cpp -o /tmp/day1 && /tmp/day1 > /dev/null
+          g++ -std=c++17 -Wall -Wextra examples/encapsulation_bank_account.cpp -o /tmp/bank && /tmp/bank
+          g++ -std=c++17 -Wall -Wextra examples/inheritance_shapes.cpp -o /tmp/shapes && /tmp/shapes
+          g++ -std=c++17 -Wall -Wextra examples/student_record.cpp -o /tmp/student && /tmp/student
+          g++ -std=c++17 -Wall -Wextra tests/test_leet3.cpp -o /tmp/test_leet3 && /tmp/test_leet3
